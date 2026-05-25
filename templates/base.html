@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Four Temperaments Quiz{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <a href="{{ url_for('index') }}" class="brand">Temperament Quiz</a>
+    <div>
+        <a href="{{ url_for('quiz') }}">Take Quiz</a>
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+    </div>
+</nav>
+<main>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="container alert">
+                {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>For personal reflection only. Not a clinical psychological assessment.</p>
+</footer>
+</body>
+</html>

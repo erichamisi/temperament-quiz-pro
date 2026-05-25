@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Four Temperaments Quiz{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container center">
+        <span class="badge">40-question assessment</span>
+        <h1>Four Temperaments Quiz</h1>
+        <p class="intro">Discover whether your personality is closer to Choleric, Sanguine, Melancholic, Phlegmatic, or a blend of multiple temperaments.</p>
+        <div class="feature-grid">
+            <div><strong>Name & email capture</strong><br>Store basic participant details.</div>
+            <div><strong>Shareable results</strong><br>Each result has a unique link.</div>
+            <div><strong>PDF download</strong><br>Download a clean result report.</div>
+            <div><strong>Admin dashboard</strong><br>View submissions and summary chart.</div>
+        </div>
+        <a href="{{ url_for('quiz') }}" class="button">Start Quiz</a>
+    </div>
+</section>
+{% endblock %}

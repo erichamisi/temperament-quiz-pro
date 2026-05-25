@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Your Result{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>Your Temperament Result</h1>
+    <div class="result-header">
+        <p class="muted">Result for {{ row.name }}</p>
+        <h2>{{ result.title }}</h2>
+        <p>{{ result.summary }}</p>
+        {% if row.blend %}<p><strong>Blend:</strong> {{ row.blend }}</p>{% endif %}
+    </div>
+
+    <div class="chart-card">
+        <canvas id="scoreChart"></canvas>
+    </div>
+
+    <div class="result-box">
+        <h3>Personality Analysis</h3><p>{{ result.personality }}</p>
+        <h3>Career Direction</h3><p>{{ result.career }}</p>
+        <h3>Love and Relationship Tendencies</h3><p>{{ result.love }}</p>
+        <h3>Personal Growth Advice</h3><p>{{ result.advice }}</p>
+    </div>
+
+    <h2>Score Breakdown</h2>
+    {% for temperament, score in sorted_scores %}
+        {% set percentage = ((score / total_questions) * 100) | round(0) %}
+        <div class="score-row"><span>{{ temperament }}</span><span>{{ score }} / {{ total_questions }} - {{ percentage }}%</span></div>
+        <div class="bar"><div class="bar-fill" style="width: {{ percentage }}%;">{{ percentage }}%</div></div>
+    {% endfor %}
+
+    <div class="share-box">
+        <h3>Shareable Result Link</h3>
+        <input type="text" value="{{ share_url }}" readonly onclick="this.select();">
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('download_pdf', public_id=row.public_id) }}" class="button">Download PDF</a>
+        <a href="{{ url_for('quiz') }}" class="button secondary">Retake Quiz</a>
+    </div>
+</div>
+<script>
+const ctx = document.getElementById('scoreChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: {{ scores.keys() | list | tojson }},
+        datasets: [{
+            label: 'Temperament score',
+            data: {{ scores.values() | list | tojson }},
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+});
+</script>
+{% endblock %}

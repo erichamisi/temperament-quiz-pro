@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Take the Quiz{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>Take the Temperament Quiz</h1>
+    <p class="note">Choose the answer that best describes you most of the time.</p>
+    <form action="{{ url_for('result') }}" method="POST">
+        <div class="question-card participant">
+            <h3>Your details</h3>
+            <label>Name <input type="text" name="name" required placeholder="Enter your name"></label>
+            <label>Email <input type="email" name="email" placeholder="Optional email address"></label>
+        </div>
+        {% for question in questions %}
+        {% set q_index = loop.index0 %}
+        <div class="question-card">
+            <h3>{{ loop.index }}. {{ question.question }}</h3>
+            {% for temperament, option in question.options.items() %}
+            <label class="option">
+                <input type="radio" name="question_{{ q_index }}" value="{{ temperament }}" required>
+                <span>{{ option }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="button">View My Result</button>
+    </form>
+</div>
+{% endblock %}

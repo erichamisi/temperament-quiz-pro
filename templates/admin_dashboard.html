@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="top-row">
+        <h1>Admin Dashboard</h1>
+        <a href="{{ url_for('admin_logout') }}" class="button secondary">Logout</a>
+    </div>
+    <div class="chart-card"><canvas id="adminChart"></canvas></div>
+    <h2>Submitted Results</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Dominant</th><th>Scores</th><th>Result</th></tr></thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.created_at }}</td>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.email }}</td>
+                    <td>{{ row.dominant }}</td>
+                    <td>C:{{ row.choleric }} S:{{ row.sanguine }} M:{{ row.melancholic }} P:{{ row.phlegmatic }}</td>
+                    <td><a href="{{ url_for('view_result', public_id=row.public_id) }}">Open</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No quiz results yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+const adminCtx = document.getElementById('adminChart');
+new Chart(adminCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ chart_counts.keys() | list | tojson }},
+        datasets: [{ data: {{ chart_counts.values() | list | tojson }} }]
+    },
+    options: { responsive: true }
+});
+</script>
+{% endblock %}

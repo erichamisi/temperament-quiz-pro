@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="container narrow">
+    <h1>Admin Login</h1>
+    <p class="note">Default password for local testing is <strong>admin123</strong>. Change it using the ADMIN_PASSWORD environment variable before public deployment.</p>
+    <form method="POST">
+        <label>Password <input type="password" name="password" required></label>
+        <button class="button" type="submit">Login</button>
+    </form>
+</div>
+{% endblock %}
